@@ -7,47 +7,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Karla:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
-@property --h1 { syntax: '<color>'; inherits: true; initial-value: #0e2a3a; }
-@property --h2 { syntax: '<color>'; inherits: true; initial-value: #173f55; }
-@property --h3 { syntax: '<color>'; inherits: true; initial-value: #2b6b82; }
-@property --sonne { syntax: '<color>'; inherits: true; initial-value: rgba(240,201,74,.30); }
-@property --sx { syntax: '<percentage>'; inherits: true; initial-value: 86%; }
-
 :root{--meer:#173f55;--papier:#fbf8ef;--zitrone:#f0c94a;--pomodoro:#c4402f;--basilikum:#4d7a52;--tinte:#1d2a30;--bg:var(--meer)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;color:var(--papier);font:400 1.05rem/1.6 "Karla",system-ui,sans-serif;min-height:100vh;
-  background:radial-gradient(circle at var(--sx) 6%,var(--sonne),transparent 18rem),linear-gradient(var(--h1),var(--h2) 58%,var(--h3)) fixed;
-  transition:--h1 .9s ease,--h2 .9s ease,--h3 .9s ease,--sonne .9s ease,--sx .9s ease;
-}
+body{margin:0;background:var(--bg);color:var(--papier);font:400 1.05rem/1.6 "Karla",system-ui,sans-serif}
 a{color:inherit}
-header,main,footer{max-width:1200px;margin:0 auto;padding-left:clamp(1.2rem,5vw,4rem);padding-right:clamp(1.2rem,5vw,4rem);position:relative;z-index:1}
+header,main,footer{max-width:1200px;margin:0 auto;padding-left:clamp(1.2rem,5vw,4rem);padding-right:clamp(1.2rem,5vw,4rem)}
 header{padding-top:clamp(2rem,6vw,4.5rem);padding-bottom:1.5rem}
 .flagge{display:flex;height:10px;width:120px;margin-bottom:1.4rem;border-radius:2px;overflow:hidden}
 .flagge i{flex:1}.flagge i:nth-child(1){background:var(--basilikum)}.flagge i:nth-child(2){background:var(--papier)}.flagge i:nth-child(3){background:var(--pomodoro)}
 h1{font:600 clamp(3rem,11vw,7rem)/.95 "Fraunces",serif;margin:0;letter-spacing:-.02em}
 h1 a{text-decoration:none}
 h1 em{font-style:italic;font-weight:500;color:var(--zitrone)}
-.intro{max-width:46ch;margin:1.2rem 0 0;color:#d8e6ed;font-size:1.12rem}
-main{padding-bottom:14rem}
+.intro{max-width:46ch;margin:1.2rem 0 0;color:#cfe0e8;font-size:1.12rem}
+main{padding-bottom:5rem}
 .zurueck{display:inline-block;margin:.5rem 0 1.5rem;color:var(--zitrone);font-weight:600;text-decoration:none}
 .zurueck:hover{text-decoration:underline}
 h2{font:600 clamp(2.4rem,7vw,4.5rem)/1 "Fraunces",serif;margin:0 0 .4rem}
-.ortinfo{color:#d8e6ed;max-width:50ch;margin:0 0 2.5rem}
-.intro,.ortinfo,h1,h2,.zurueck{text-shadow:0 2px 16px rgba(8,24,33,.85)}
-
+.ortinfo{color:#cfe0e8;max-width:50ch;margin:0 0 2.5rem}
 /* Übersicht: Orte */
 .orte{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2.4rem 2rem;padding-top:1rem}
 .karte,.item{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:left;text-decoration:none;
-  filter:drop-shadow(0 10px 14px rgba(0,0,0,.42));transition:transform .25s ease}
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transition:transform .25s ease}
 .karte:nth-child(3n+1),.item:nth-child(3n+1){transform:rotate(-1.6deg)}
 .karte:nth-child(3n+2),.item:nth-child(3n+2){transform:rotate(1.1deg)}
 .karte:nth-child(3n),.item:nth-child(3n){transform:rotate(-.5deg)}
 .karte:hover,.item:hover,.karte:focus-visible,.item:focus-visible{transform:rotate(0) scale(1.03);outline:none}
 .karte:focus-visible .rahmen,.item:focus-visible .rahmen{outline:3px solid var(--zitrone);outline-offset:6px}
 .karte .rahmen img{aspect-ratio:4/3;object-fit:cover}
-
 /* Galerie eines Orts */
 .galerie{columns:3 260px;column-gap:2.2rem}
 .item{break-inside:avoid;margin:0 0 2.2rem}
@@ -64,7 +51,6 @@ h2{font:600 clamp(2.4rem,7vw,4.5rem)/1 "Fraunces",serif;margin:0 0 .4rem}
 .passe{background:var(--papier);padding:26px;border:6px solid #b8913a;box-shadow:inset 0 0 0 2px #e8d29a}
 .passe img{box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .passe .cap{text-align:center;padding-top:.9rem;font:italic 500 1rem "Fraunces",serif}
-
 /* Großansicht */
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%;color:var(--papier);overflow:visible}
 dialog::backdrop{background:rgba(8,24,33,.92)}
@@ -74,31 +60,30 @@ dialog::backdrop{background:rgba(8,24,33,.92)}
 .nav,.zu{background:var(--zitrone);color:var(--tinte);border:0;width:3rem;height:3rem;border-radius:50%;font:600 1.4rem "Karla",sans-serif;cursor:pointer}
 .nav:focus-visible,.zu:focus-visible{outline:3px solid var(--papier);outline-offset:3px}
 .leiste{display:flex;justify-content:space-between;align-items:center;margin:.8rem 3.5rem 0;font-size:.95rem;color:#cfe0e8}
-
-footer{text-align:center;padding-bottom:3rem;color:#b8ced9;font-size:.9rem}
-footer span{display:inline-block;background:rgba(10,30,42,.88);padding:.35rem 1.1rem;border-radius:99px;backdrop-filter:blur(4px)}
-
-/* Hintergrund-Kulisse */
-.haeuser{position:fixed;left:0;right:0;bottom:0;height:min(42vh,350px);z-index:0;pointer-events:none}
-.haeuser::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(8,24,33,.28) 100%)}
-.haeuser svg{display:block;width:100%;height:100%}
-
+footer{text-align:center;padding-bottom:3rem;color:#9fbac7;font-size:.9rem}
 @media (max-width:560px){.buehne{grid-template-columns:1fr}.nav{display:none}.leiste{margin:.8rem 0 0}}
-@media (prefers-reduced-motion:reduce){.karte,.item,body{transition:none}html{scroll-behavior:auto}}
-@media (prefers-reduced-motion:no-preference){.haeuser svg.szene-ein{animation:ein .75s cubic-bezier(.22,1,.36,1) both}}
-@keyframes ein{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.karte,.item{transition:none}html{scroll-behavior:auto}}
+body{background:radial-gradient(circle at var(--sx,86%) 6%,var(--sonne,rgba(240,201,74,.30)),transparent 16rem),linear-gradient(var(--h1,#0e2a3a),var(--h2,#173f55) 58%,var(--h3,#2b6b82)) fixed;min-height:100vh}
+.haeuser{position:fixed;left:0;right:0;bottom:0;height:min(40vh,340px);z-index:0;pointer-events:none}
+.haeuser svg{display:block;width:100%;height:100%}
+header,main,footer{position:relative;z-index:1}
+.intro,.ortinfo,h1,h2,.zurueck{text-shadow:0 2px 14px rgba(8,24,33,.75)}
+main{padding-bottom:13rem}
+footer span{display:inline-block;background:rgba(14,42,58,.85);padding:.3rem 1rem;border-radius:99px}
+@media (prefers-reduced-motion:no-preference){.haeuser svg{animation:ein 1.2s ease-out both}}
+@keyframes ein{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 <div class="haeuser" aria-hidden="true" id="haeuser"></div>
 <header>
   <div class="flagge"><i></i><i></i><i></i></div>
-  <h1><a href="#" data-home>Italia <em>2026</em></a></h1>
-  <p class="intro">13 Tage, 9 Stationen, von Trient bis Zürich. Such dir einen Ort aus und blätter durch die Fotos.</p>
+  <h1><a href="./" data-home>Italia <em>2026</em></a></h1>
+  <p class="intro">13 Tage, 8 Stationen, von Trient bis Zürich. Such dir einen Ort aus und blätter durch die Fotos.</p>
 </header>
 <main id="app"></main>
 <footer><span>Gemacht mit Liebe zum Aperitivo.</span></footer>
-
+ 
 <dialog id="viewer" aria-label="Foto ansehen">
   <div class="buehne">
     <button class="nav" id="zurueck" aria-label="Voriges Foto">‹</button>
@@ -107,9 +92,9 @@ footer span{display:inline-block;background:rgba(10,30,42,.88);padding:.35rem 1.
   </div>
   <div class="leiste"><span id="zaehler"></span><button class="zu" id="schliessen" aria-label="Schließen">×</button></div>
 </dialog>
-
+ 
 <script>
-/* ===== ORTE UND FOTOS =====
+/* ===== HIER DEINE ORTE UND FOTOS EINTRAGEN =====
    Pro Ort: id (wird zum Ordnernamen), name, datum, text, fotos, optional cover.
    fotos: Liste von Titeln. Das 1. Foto ist die Datei fotos/<id>/01.jpg, das 2. ist 02.jpg usw.
    Für andere Dateinamen: {src:"fotos/rom/colosseum.webp", titel:"Colosseum", rahmen:"polaroid"}
@@ -117,12 +102,10 @@ footer span{display:inline-block;background:rgba(10,30,42,.88);padding:.35rem 1.
 const ORTE = [
   {id:"trient", name:"Trient", datum:"29.–30. Juni", text:"Erste Station in den Bergen: eine Wanderung hoch über der Stadt.",
    fotos:["Auf dem Weg zum Monte Cornetto","Cima Verde","Gipfelpause","Abendessen in der Stadt"]},
-  {id:"castelmuzio", name:"Castelmuzio", datum:"1.–4. Juli", text:"Toskanische Hügel, ein Ausritt bei Montalcino und Abendessen in Pienza.",
-   fotos:["Unsere Unterkunft","Ausritt bei Montalcino","Pienza am Abend"]},
   {id:"florenz", name:"Florenz", datum:"1. Juli", text:"Ein Tag zwischen Dom, Ponte Vecchio und dem besten Eis der Stadt.",
    fotos:["Piazza della Signoria","Ponte Vecchio","Der Dom","Boboli-Garten","Piazzale Michelangelo"]},
-  {id:"pienza", name:"Pienza", datum:"Zwischenstopp", text:"Renaissance-Gassen, weite Blicke ins Val d'Orcia und Pecorino.",
-   fotos:["Piazza Pio II","Blick ins Val d'Orcia","Altstadtgasse"]},
+  {id:"castelmuzio", name:"Castelmuzio", datum:"1.–4. Juli", text:"Toskanische Hügel, ein Ausritt bei Montalcino und Abendessen in Pienza.",
+   fotos:["Unsere Unterkunft","Ausritt bei Montalcino","Pienza am Abend"]},
   {id:"siena", name:"Siena", datum:"3. Juli", text:"Piazza del Campo, enge Gassen und ein Kochkurs mit Pasta und Tiramisu.",
    fotos:["Piazza del Campo","Gassen von Siena","Kochkurs"]},
   {id:"rom", name:"Rom", datum:"4. Juli", text:"Ein Vormittag zwischen Colosseum, Forum Romanum und Trevi-Brunnen.",
@@ -134,8 +117,7 @@ const ORTE = [
   {id:"zuerich", name:"Zürich", datum:"10.–11. Juli", text:"Letzter Stopp: Polyterrasse, Altstadt und der See.",
    fotos:["Polyterrasse","Niederdorf","Zürichsee"]}
 ];
-
-/* ===== Design ===== */
+/* ===== AB HIER MUSS NICHTS GEÄNDERT WERDEN ===== */
 const TYPEN=["stamp","polaroid","passe"];
 const FARBEN=[["#e9b44c","#c4402f"],["#4d7a52","#173f55"],["#7fb0c4","#f0c94a"],["#c4402f","#f6e3b4"]];
 const pad=n=>String(n).padStart(2,"0");
@@ -148,7 +130,7 @@ function platzhalter(i,label){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#g)"/><text x="200" y="${h/2+12}" font-family="Georgia,serif" font-size="34" fill="#fff" text-anchor="middle" opacity=".85">${label}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"'"}[c]));
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function rahmen(f,i,o={}){
   const t=f.rahmen||TYPEN[i%TYPEN.length], klein=f.ort||"";
   const cap=t==="stamp"?`<span class="cap"><span>${esc(f.titel)}</span><small>${esc(klein)}</small></span>`
@@ -160,42 +142,35 @@ const app=document.getElementById("app");
 let aktuell=null,szene="start";
 function uebersicht(){
   document.title="Italia 2026 – Fotoalbum";
-  aktuell=null;
   app.innerHTML=`<div class="orte">${ORTE.map((o,i)=>`<a class="karte" href="#${o.id}" aria-label="${esc(o.name)}, ${o.fotos.length} Fotos">${
     rahmen({src:o.cover,titel:o.name,ort:o.datum,rahmen:TYPEN[i%3]},i,{label:esc(o.name)})}</a>`).join("")}</div>`;
 }
 function ortAnsicht(o){
   document.title=o.name+" – Italia 2026";
   aktuell=o;
-  app.innerHTML=`<a class="zurueck" href="#" data-home>‹ Alle Orte</a><h2>${esc(o.name)}</h2><p class="ortinfo">${esc(o.datum)}. ${esc(o.text)}</p>
+  app.innerHTML=`<a class="zurueck" href="./" data-home>‹ Alle Orte</a><h2>${esc(o.name)}</h2><p class="ortinfo">${esc(o.datum)}. ${esc(o.text)}</p>
   <div class="galerie">${o.fotos.map((f,i)=>`<button class="item" data-i="${i}" aria-label="${esc(f.titel)} öffnen">${rahmen(f,i)}</button>`).join("")}</div>`;
 }
 function route(){
-  const id=location.hash.replace(/^#/,"");
-  const o=ORTE.find(x=>x.id===id);
+  const o=ORTE.find(x=>x.id===location.hash.slice(1));
   o?ortAnsicht(o):uebersicht();
-  szene=o?o.id:"start";
-  if(window.zeichneSzene)zeichneSzene();
+  szene=o?o.id:"start"; if(window.zeichneSzene)zeichneSzene();
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
+window.addEventListener("popstate",route);
 document.addEventListener("click",e=>{
-  const h=e.target.closest("[data-home]");
-  if(!h)return;
+  const h=e.target.closest("[data-home]"); if(!h)return;
   e.preventDefault();
-  if(location.hash){
-    location.hash="";
-  }else{
-    route();
-  }
+  history.pushState(null,"",location.pathname+location.search);
+  route();
 });
-
+ 
 route();
-
+ 
 const dlg=document.getElementById("viewer"),bild=document.getElementById("bild"),zaehler=document.getElementById("zaehler");
 let cur=0;
 function zeige(i){
-  if(!aktuell)return;
   const L=aktuell.fotos; cur=(i+L.length)%L.length;
   bild.innerHTML=rahmen(L[cur],cur,{gross:true});
   zaehler.textContent=`Foto ${cur+1} von ${L.length}`;
@@ -209,8 +184,7 @@ dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")zeige(cur-1); if(e.key
 let x0=null;
 dlg.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
 dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50)zeige(cur+(d<0?1:-1)); x0=null;});
-
-/* Italienische Gassen, Wahrzeichen & Orts-Hintergründe */
+/* Italienische Gassen und Wahrzeichen im Hintergrund */
 (function(){
   const W=1600,H=320,B=H;
   const P=["#e9b44c","#d9824b","#e6a59b","#f0c9a0","#f3dfae","#cf5a43","#9fc5a8","#8fb4c8"];
@@ -218,7 +192,6 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   let sd=5; const r=()=>(sd=sd*16807%2147483647)/2147483647, pick=a=>a[Math.floor(r()*a.length)];
   const Z=[[150,530],[600,850],[950,1050],[1130,1320],[1360,1440]];
   const inZ=x=>Z.some(z=>x>z[0]-30&&x<z[1]+30);
-
   /* Wahrzeichen: Kolosseum, Dom von Florenz, Schiefer Turm, Pantheon, Campanile */
   const edge=x=>x<340?150:x<378?170:198+(x-378)*.3;
   const kol=()=>{let L=`<path d="M70 ${B}V150H340V170H378V198L430 214V${B}Z" fill="#e3cf9f"/>`;
@@ -231,8 +204,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   L+=`</g><path d="M1190 238Q1190 165 1230 165Q1270 165 1270 238Z" fill="#d9c9a2"/><path d="M1140 238L1230 192L1320 238Z" fill="#e3cf9f"/><rect x="1150" y="238" width="160" height="${B-238}" fill="#e3cf9f"/>`;
   for(let i=0;i<8;i++)L+=`<rect x="${1158+i*20}" y="244" width="8" height="${B-244}" fill="#b9a77c"/>`;
   L+=`<g transform="translate(-40 0)"><rect x="1420" y="100" width="36" height="${B-100}" fill="#b5523b"/><rect x="1415" y="98" width="46" height="36" fill="#e3cf9f"/><rect x="1424" y="106" width="8" height="22" fill="#8c7a52"/><rect x="1444" y="106" width="8" height="22" fill="#8c7a52"/><path d="M1415 98L1438 58L1461 98Z" fill="#5f8f6b"/><circle cx="1438" cy="54" r="3.5" fill="#f0c94a"/></g>`;
-
-  /* Häuser der Gasse */
+  /* Häuser der Gasse: Fenster mit Läden, Blumenkästen, Balkone, Türen */
   function haus(x,w,h,q={}){
     const bb=q.base||B,t=bb-h,pl=pick(q.pal||P),sc=pick(q.sh||SH);
     let o=`<rect x="${x}" y="${t}" width="${w}" height="${h}" fill="${pl}"/><rect x="${x+w-9}" y="${t}" width="9" height="${h}" fill="rgba(0,0,0,.1)"/>`;
@@ -251,8 +223,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   }
   const reihe=(q,hf,x0=-10,x1=W+10)=>{let F="",x=x0;while(x<x1){const w=Math.round(66+r()*42),h=Math.round(hf(x+w/2));F+=haus(x,w,h,q);x+=w+(r()<.2?5:0);}return F;};
   const F=reihe({},c=>inZ(c)?58+r()*34:112+r()*85);
-
-  /* Wäscheleinen */
+  /* Wäscheleinen quer über die Gasse */
   let S="";
   for(let k=0;k<4;k++){
     const xa=130+k*400+Math.round(r()*80),xb=xa+150,y=196+Math.round(r()*20),sag=14;
@@ -260,10 +231,9 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
     S+=`<path d="M${xa} ${y}Q${(xa+xb)/2} ${y+sag*2} ${xb} ${y}" stroke="#2c3a43" stroke-width="1.2" fill="none"/>`;
     for(let n=1;n<=4;n++){const u=n/5,px=xa+(xb-xa)*u,py=y+4*sag*u*(1-u);S+=`<rect x="${px-4}" y="${py}" width="8" height="${10+Math.round(r()*6)}" fill="${pick(["#fff","#c4402f","#f0c94a","#7fb0c4"])}"/>`;}
   }
-
   /* ===== Eigene Hintergründe pro Ort ===== */
   const SZ={}, R=(a,b)=>a+r()*(b-a);
-  const svg=(s,g=1)=>`<svg class="szene-ein" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="lam" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="2.2" fill="rgba(0,0,0,.28)"/></pattern></defs>${s}${g?`<rect y="${H-7}" width="${W}" height="7" fill="#4b4f57"/>`:""}</svg>`;
+  const svg=(s,g=1)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="lam" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="2.2" fill="rgba(0,0,0,.28)"/></pattern></defs>${s}${g?`<rect y="${H-7}" width="${W}" height="7" fill="#4b4f57"/>`:""}</svg>`;
   const wave=(y,a,f,ph,c)=>{let d=`M0 ${B}V${y}`;for(let x=0;x<=W;x+=40)d+=`L${x} ${(y+a*Math.sin(x*f+ph)).toFixed(1)}`;return `<path d="${d}V${B}Z" fill="${c}"/>`;};
   const wy=(y,a,f,ph,x)=>y+a*Math.sin(x*f+ph);
   const fe=(x,y,w=6,h=9,c="#1b3340")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -273,19 +243,31 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   const olive=(x,y,s)=>`<rect x="${x-3*s}" y="${y-14*s}" width="${6*s}" height="${14*s}" fill="#6b5a48"/><ellipse cx="${x}" cy="${y-20*s}" rx="${18*s}" ry="${11*s}" fill="#7f9272"/><ellipse cx="${x-8*s}" cy="${y-15*s}" rx="${10*s}" ry="${7*s}" fill="#93a584"/>`;
   const berg=(x,w,h,c,cap)=>{const j=()=>R(-.1,.1)*w;let o=`<polygon points="${x-w},${B} ${x-w*.55+j()},${B-h*.5} ${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.6+j()},${B-h*.45} ${x+w},${B}" fill="${c}"/>`;if(cap)o+=`<polygon points="${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.14},${B-h*.7} ${x+w*.04},${B-h*.76} ${x-w*.07},${B-h*.67}" fill="#f4f8fb"/>`;return o;};
   const wellen=(y0,y1,c)=>{let o="";for(let i=0;i<26;i++)o+=`<path d="M${Math.round(R(0,W))} ${Math.round(R(y0,y1))}h${Math.round(R(24,60))}" stroke="${c}" stroke-width="2" opacity=".5"/>`;return o;};
-
+ 
   SZ.start=svg(`<g opacity=".82">${L}</g>${F}${S}`);
-
-  /* Trient: Dolomiten-Gipfel, Talnebel und Bergwald */
+ 
+  /* Trient: Berge und Wald */
   sd=21; let T="";
-  for(let x=60;x<W+120;x+=R(190,250))T+=berg(x,R(170,230),R(205,265),"#8fb0c9",1);
-  T+=`<rect y="205" width="${W}" height="65" fill="#d9eaf3" opacity=".22"/>`;
-  for(let x=0;x<W+120;x+=R(150,210))T+=berg(x,R(150,210),R(125,185),"#557d9b",r()<.5);
+  for(let x=60;x<W+120;x+=R(190,250))T+=berg(x,R(170,230),R(200,260),"#8fb0c9",1);
+  for(let x=0;x<W+120;x+=R(150,210))T+=berg(x,R(150,210),R(120,185),"#557d9b",r()<.5);
   T+=wave(262,16,.006,1,"#2c5a4c");
   for(let x=0;x<W;x+=12)T+=tanne(x,B-R(0,34),R(36,62),"#1f4d3a");
   for(let x=6;x<W;x+=16)T+=tanne(x,B+4,R(30,52),"#2d6a4a");
   SZ.trient=svg(T,0);
-
+ 
+  /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio */
+  sd=33;
+  let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
+  Fz+=fe(949,140,18,26,"#b9ad92")+fe(949,190,18,26,"#b9ad92")+`<g fill="#b5834f"><rect x="1150" y="215" width="150" height="${B-215}"/><rect x="1196" y="118" width="40" height="100"/><rect x="1188" y="104" width="56" height="18"/></g>`;
+  for(let i=0;i<7;i++)Fz+=`<rect x="${1188+i*8.5}" y="96" width="5" height="9" fill="#b5834f"/>`;
+  for(let i=0;i<8;i++)Fz+=`<rect x="${1150+i*19}" y="208" width="11" height="8" fill="#b5834f"/>`;
+  Fz+=reihe({base:284,pal:["#d9824b","#e9b44c","#e6a59b","#f0c9a0","#cf5a43"],sh:["#4d7a52","#5b7f4a"]},()=>R(46,92));
+  Fz+=`<rect y="284" width="${W}" height="36" fill="#35627f"/>`+wellen(288,316,"#7fb0c4");
+  Fz+=`<rect x="120" y="236" width="340" height="44" fill="#d6a86a"/><rect x="112" y="230" width="356" height="8" fill="#a8452e"/><rect x="120" y="276" width="340" height="26" fill="#8b6b4b"/>`;
+  for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
+  for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
+  SZ.florenz=svg(Fz,0);
+ 
   /* Castelmuzio: toskanische Hügel mit Zypressen und Weinreben */
   sd=45;
   const fy=x=>wy(190,16,.004,1,x),my=x=>wy(225,14,.005,2,x),vy=x=>wy(268,10,.006,.5,x);
@@ -299,31 +281,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   C+=`</g>`;
   for(const x of [150,430,1000,1330,1500])C+=zyp(x,vy(x)+6,R(60,80));
   SZ.castelmuzio=svg(C+pinie(1180,vy(1180)+8,70),0);
-
-  /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio & Arno */
-  sd=33;
-  let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
-  Fz+=fe(949,140,18,26,"#b9ad92")+fe(949,190,18,26,"#b9ad92")+`<g fill="#b5834f"><rect x="1150" y="215" width="150" height="${B-215}"/><rect x="1196" y="118" width="40" height="100"/><rect x="1188" y="104" width="56" height="18"/></g>`;
-  for(let i=0;i<7;i++)Fz+=`<rect x="${1188+i*8.5}" y="96" width="5" height="9" fill="#b5834f"/>`;
-  for(let i=0;i<8;i++)Fz+=`<rect x="${1150+i*19}" y="208" width="11" height="8" fill="#b5834f"/>`;
-  Fz+=reihe({base:284,pal:["#d9824b","#e9b44c","#e6a59b","#f0c9a0","#cf5a43"],sh:["#4d7a52","#5b7f4a"]},()=>R(46,92));
-  Fz+=`<rect y="284" width="${W}" height="36" fill="#35627f"/>`+wellen(288,316,"#f6c28b");
-  Fz+=`<rect x="120" y="236" width="340" height="44" fill="#d6a86a"/><rect x="112" y="230" width="356" height="8" fill="#a8452e"/><rect x="120" y="276" width="340" height="26" fill="#8b6b4b"/>`;
-  for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
-  for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
-  SZ.florenz=svg(Fz,0);
-
-  /* Pienza: Val d'Orcia, Zypressenallee und Renaissance-Fassaden */
-  sd=51;
-  const py=x=>wy(215,15,.0045,1.4,x), py2=x=>wy(255,11,.0055,.8,x);
-  let Pz=wave(215,15,.0045,1.4,"#d2c07a")+wave(255,11,.0055,.8,"#98a656");
-  Pz+=`<rect x="730" y="176" width="170" height="${B-176}" fill="#edd9b2"/><path d="M724 176H906L815 148Z" fill="#b5523b"/><rect x="900" y="152" width="24" height="${B-152}" fill="#e3cfa6"/><path d="M897 152H927L912 130Z" fill="#b5523b"/>`;
-  for(let i=0;i<4;i++)Pz+=fe(752+i*38,196,14,24,"#6b4328")+fe(752+i*38,236,14,22,"#6b4328");
-  for(let i=0;i<7;i++){const zx=220+i*58,zy=py2(zx)+4;Pz+=zyp(zx,zy,52+i*2);}
-  for(let i=0;i<6;i++){const zx=1020+i*62,zy=py2(zx)+4;Pz+=zyp(zx,zy,54+i*2);}
-  Pz+=reihe({base:B,pal:["#eedbb6","#e3be8f","#d99b72","#f4e8cd"],sh:["#4d7a52","#5b7f4a"],roof:"#a8452e",arch:.6},c=>(c>710&&c<940)?R(40,68):R(72,115));
-  SZ.pienza=svg(Pz);
-
+ 
   /* Siena: Torre del Mangia, Dom, Backsteingassen */
   sd=57;
   let Sn=`<rect x="560" y="196" width="340" height="${B-196}" fill="#b5523b"/>`;
@@ -335,14 +293,14 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let y=236;y<B;y+=16)Sn+=`<rect x="1170" y="${y}" width="160" height="7" fill="#2f2f33" opacity=".75"/>`;
   Sn+=reihe({pal:["#b5523b","#c9794f","#d9a066","#a5502f","#c98d5a"],sh:["#3d5a3a","#5a3a2a"],roof:"#8f3d2b",arch:.7},c=>(c>520&&c<940)||(c>1060&&c<1340)?R(46,84):R(110,175));
   SZ.siena=svg(Sn);
-
+ 
   /* Rom: Kolosseum, Forum, Pinien, Petersdom */
   sd=69;
   let Ro=`<path d="M1160 ${B}V215Q1160 150 1220 150Q1280 150 1280 215V${B}Z" fill="#d9c9a2"/><rect x="1214" y="118" width="12" height="34" fill="#d9c9a2"/><rect x="1219" y="102" width="2" height="18" fill="#d9c9a2"/><g transform="translate(469 -96) scale(1.3)">${kol()}</g>`;
   for(let i=0;i<5;i++){const x=110+i*38,h=i<3?120:R(60,95);Ro+=`<rect x="${x}" y="${B-h}" width="14" height="${h}" fill="#e3cf9f"/><rect x="${x-3}" y="${B-h-6}" width="20" height="6" fill="#d9c9a2"/>`;}
   Ro+=`<rect x="105" y="${B-132}" width="116" height="8" fill="#d9c9a2"/>`+reihe({pal:["#e9b44c","#d9824b","#e6a59b","#cf5a43","#f0c9a0"],pitch:.5},()=>R(50,85))+pinie(330,B,150)+pinie(1390,B,155)+pinie(1500,B,120);
   SZ.rom=svg(Ro);
-
+ 
   /* Conversano: weiße Altstadt, Dom, Kastell, Olivenbäume, Meer */
   sd=81;
   let Cv=`<rect y="168" width="${W}" height="160" fill="#2b86b3"/><rect y="168" width="${W}" height="4" fill="#bfe3ef" opacity=".7"/>`+wellen(180,260,"#bfe3ef");
@@ -351,18 +309,18 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Cv+=reihe({pal:["#fbf8ef","#f2ecdc","#f6f0e0","#ece3cf"],sh:["#3f78b5","#2f6e9a","#4f8a6a"],roof:"#c9794f",pitch:.2,arch:.8},c=>R(70,110)+Math.max(0,60-Math.abs(c-800)/10));
   for(const x of [120,270,1330,1470,1570])Cv+=olive(x,B,R(1.4,2));
   SZ.conversano=svg(Cv);
-
-  /* Rimini: Strand, Sonnenschirme, Ponte di Tiberio & Sonnenuntergang */
+ 
+  /* Rimini: Strand, Sonnenschirme, Ponte di Tiberio */
   sd=93;
-  let Rm=`<rect y="190" width="${W}" height="130" fill="#2f7fb0"/><rect y="190" width="${W}" height="30" fill="#4aa0cc" opacity=".6"/><ellipse cx="800" cy="222" rx="180" ry="22" fill="#f7c87e" opacity=".35"/>`+wellen(196,262,"#fde0a6");
+  let Rm=`<rect y="190" width="${W}" height="130" fill="#2f7fb0"/><rect y="190" width="${W}" height="30" fill="#4aa0cc" opacity=".6"/>`+wellen(196,262,"#bfe3ef");
   Rm+=`<rect x="400" y="175" width="200" height="72" fill="#f1dfe0"/><rect x="394" y="150" width="30" height="97" fill="#f1dfe0"/><rect x="576" y="150" width="30" height="97" fill="#f1dfe0"/><path d="M390 150Q409 118 428 150Z" fill="#c4402f"/><path d="M572 150Q591 118 610 150Z" fill="#c4402f"/>`;
   for(let i=0;i<8;i++)Rm+=fe(432+i*18,186,8,14,"#8a6a7a")+fe(432+i*18,214,8,14,"#8a6a7a");
-  Rm+=`<path d="M0 ${B}V262Q400 250 800 258T1600 252V${B}Z" fill="#e5c88e"/><rect x="1150" y="226" width="300" height="14" fill="#d9c9a2"/><rect x="1150" y="240" width="300" height="22" fill="#c9b98e"/>`;
+  Rm+=`<path d="M0 ${B}V262Q400 250 800 258T1600 252V${B}Z" fill="#f0d9a8"/><rect x="1150" y="226" width="300" height="14" fill="#d9c9a2"/><rect x="1150" y="240" width="300" height="22" fill="#c9b98e"/>`;
   for(let i=0;i<5;i++)Rm+=`<path d="M${1160+i*58} 262V252a24 24 0 0 1 48 0V262Z" fill="#2f7fb0"/>`;
   for(let i=0;i<4;i++){const x=40+i*34;Rm+=`<rect x="${x}" y="238" width="28" height="30" fill="${i%2?"#fbf8ef":"#c4402f"}"/><path d="M${x-3} 238L${x+14} 226L${x+31} 238Z" fill="${i%2?"#c4402f":"#fbf8ef"}"/>`;}
   for(let i=0;i<9;i++){const x=Math.round(230+i*125+R(-20,20)),y=Math.round(R(268,296));Rm+=`<rect x="${x-1.5}" y="${y-34}" width="3" height="34" fill="#6b4a2a"/><path d="M${x-26} ${y-34}Q${x} ${y-64} ${x+26} ${y-34}Z" fill="${pick(["#c4402f","#f0c94a","#3f78b5","#4d9a6a","#e87aa0"])}"/><path d="M${x-8} ${y-34}Q${x-4} ${y-57} ${x} ${y-59}Q${x+4} ${y-57} ${x+8} ${y-34}Z" fill="#fff" opacity=".85"/><rect x="${x+14}" y="${y-4}" width="26" height="5" fill="#fff"/>`;}
   SZ.rimini=svg(Rm,0);
-
+ 
   /* Zürich: See, Alpen, Grossmünster und Fraumünster */
   sd=105;
   let Zu="";
@@ -372,20 +330,9 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Zu+=`<rect y="236" width="${W}" height="84" fill="#3d7fa6"/>`+wellen(242,314,"#a9d0e4");
   for(let i=0;i<6;i++){const x=Math.round(120+i*260+R(-40,40)),y=Math.round(R(262,290));Zu+=`<path d="M${x} ${y} V${y-26} L${x+16} ${y}Z" fill="#fff"/><path d="M${x-8} ${y+2}h28l-4 5h-20Z" fill="#8a5a3c"/>`;}
   SZ.zuerich=svg(Zu,0);
-
-  /* Himmel je Ort */
-  const HI={
-    start:["#0e2a3a","#173f55","#2b6b82","rgba(240,201,74,.3)","86%"],
-    trient:["#1d4a6b","#3d7499","#9fc8dc","rgba(255,245,200,.35)","80%"],
-    castelmuzio:["#27415c","#77604f","#e0b266","rgba(255,210,110,.45)","78%"],
-    florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],
-    pienza:["#233e5c","#7a614b","#e3b468","rgba(255,215,120,.45)","74%"],
-    siena:["#302a48","#8a4a45","#e5a35c","rgba(255,160,90,.4)","82%"],
-    rom:["#1c4a78","#3f7ab0","#efc98a","rgba(255,235,170,.4)","85%"],
-    conversano:["#17507e","#2d83b4","#bfe3ef","rgba(255,240,190,.45)","15%"],
-    rimini:["#1d3c66","#b05a78","#f4b872","rgba(255,190,120,.5)","50%"],
-    zuerich:["#1b3550","#4a6c91","#c3d2e0","rgba(255,240,220,.3)","80%"]
-  };
+ 
+  /* Himmel je Ort: Farben oben/Mitte/unten, Sonne, Position */
+  const HI={start:["#0e2a3a","#173f55","#2b6b82","rgba(240,201,74,.3)","86%"],trient:["#1d4a6b","#3d7499","#9fc8dc","rgba(255,245,200,.35)","80%"],florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],castelmuzio:["#27415c","#77604f","#e0b266","rgba(255,210,110,.45)","78%"],siena:["#302a48","#8a4a45","#e5a35c","rgba(255,160,90,.4)","82%"],rom:["#1c4a78","#3f7ab0","#efc98a","rgba(255,235,170,.4)","85%"],conversano:["#17507e","#2d83b4","#bfe3ef","rgba(255,240,190,.45)","15%"],rimini:["#1d3c66","#b05a78","#f4b872","rgba(255,190,120,.5)","50%"],zuerich:["#1b3550","#4a6c91","#c3d2e0","rgba(255,240,220,.3)","80%"]};
   window.zeichneSzene=()=>{
     const h=HI[szene]||HI.start,st=document.body.style;
     ["--h1","--h2","--h3","--sonne","--sx"].forEach((k,i)=>st.setProperty(k,h[i]));
@@ -396,3 +343,4 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
 </script>
 </body>
 </html>
+ 
