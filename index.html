@@ -83,7 +83,7 @@ footer span{display:inline-block;background:rgba(14,42,58,.85);padding:.3rem 1re
 </header>
 <main id="app"></main>
 <footer><span>Gemacht mit Liebe zum Aperitivo.</span></footer>
- 
+
 <dialog id="viewer" aria-label="Foto ansehen">
   <div class="buehne">
     <button class="nav" id="zurueck" aria-label="Voriges Foto">‹</button>
@@ -92,7 +92,7 @@ footer span{display:inline-block;background:rgba(14,42,58,.85);padding:.3rem 1re
   </div>
   <div class="leiste"><span id="zaehler"></span><button class="zu" id="schliessen" aria-label="Schließen">×</button></div>
 </dialog>
- 
+
 <script>
 /* ===== HIER DEINE ORTE UND FOTOS EINTRAGEN =====
    Pro Ort: id (wird zum Ordnernamen), name, datum, text, fotos, optional cover.
@@ -165,9 +165,9 @@ document.addEventListener("click",e=>{
   history.pushState(null,"",location.pathname+location.search);
   route();
 });
- 
+
 route();
- 
+
 const dlg=document.getElementById("viewer"),bild=document.getElementById("bild"),zaehler=document.getElementById("zaehler");
 let cur=0;
 function zeige(i){
@@ -243,9 +243,9 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   const olive=(x,y,s)=>`<rect x="${x-3*s}" y="${y-14*s}" width="${6*s}" height="${14*s}" fill="#6b5a48"/><ellipse cx="${x}" cy="${y-20*s}" rx="${18*s}" ry="${11*s}" fill="#7f9272"/><ellipse cx="${x-8*s}" cy="${y-15*s}" rx="${10*s}" ry="${7*s}" fill="#93a584"/>`;
   const berg=(x,w,h,c,cap)=>{const j=()=>R(-.1,.1)*w;let o=`<polygon points="${x-w},${B} ${x-w*.55+j()},${B-h*.5} ${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.6+j()},${B-h*.45} ${x+w},${B}" fill="${c}"/>`;if(cap)o+=`<polygon points="${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.14},${B-h*.7} ${x+w*.04},${B-h*.76} ${x-w*.07},${B-h*.67}" fill="#f4f8fb"/>`;return o;};
   const wellen=(y0,y1,c)=>{let o="";for(let i=0;i<26;i++)o+=`<path d="M${Math.round(R(0,W))} ${Math.round(R(y0,y1))}h${Math.round(R(24,60))}" stroke="${c}" stroke-width="2" opacity=".5"/>`;return o;};
- 
+
   SZ.start=svg(`<g opacity=".82">${L}</g>${F}${S}`);
- 
+
   /* Trient: Berge und Wald */
   sd=21; let T="";
   for(let x=60;x<W+120;x+=R(190,250))T+=berg(x,R(170,230),R(200,260),"#8fb0c9",1);
@@ -254,7 +254,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let x=0;x<W;x+=12)T+=tanne(x,B-R(0,34),R(36,62),"#1f4d3a");
   for(let x=6;x<W;x+=16)T+=tanne(x,B+4,R(30,52),"#2d6a4a");
   SZ.trient=svg(T,0);
- 
+
   /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio */
   sd=33;
   let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
@@ -267,7 +267,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
   for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
   SZ.florenz=svg(Fz,0);
- 
+
   /* Castelmuzio: toskanische Hügel mit Zypressen und Weinreben */
   sd=45;
   const fy=x=>wy(190,16,.004,1,x),my=x=>wy(225,14,.005,2,x),vy=x=>wy(268,10,.006,.5,x);
@@ -281,7 +281,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   C+=`</g>`;
   for(const x of [150,430,1000,1330,1500])C+=zyp(x,vy(x)+6,R(60,80));
   SZ.castelmuzio=svg(C+pinie(1180,vy(1180)+8,70),0);
- 
+
   /* Siena: Torre del Mangia, Dom, Backsteingassen */
   sd=57;
   let Sn=`<rect x="560" y="196" width="340" height="${B-196}" fill="#b5523b"/>`;
@@ -293,14 +293,14 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let y=236;y<B;y+=16)Sn+=`<rect x="1170" y="${y}" width="160" height="7" fill="#2f2f33" opacity=".75"/>`;
   Sn+=reihe({pal:["#b5523b","#c9794f","#d9a066","#a5502f","#c98d5a"],sh:["#3d5a3a","#5a3a2a"],roof:"#8f3d2b",arch:.7},c=>(c>520&&c<940)||(c>1060&&c<1340)?R(46,84):R(110,175));
   SZ.siena=svg(Sn);
- 
+
   /* Rom: Kolosseum, Forum, Pinien, Petersdom */
   sd=69;
   let Ro=`<path d="M1160 ${B}V215Q1160 150 1220 150Q1280 150 1280 215V${B}Z" fill="#d9c9a2"/><rect x="1214" y="118" width="12" height="34" fill="#d9c9a2"/><rect x="1219" y="102" width="2" height="18" fill="#d9c9a2"/><g transform="translate(469 -96) scale(1.3)">${kol()}</g>`;
   for(let i=0;i<5;i++){const x=110+i*38,h=i<3?120:R(60,95);Ro+=`<rect x="${x}" y="${B-h}" width="14" height="${h}" fill="#e3cf9f"/><rect x="${x-3}" y="${B-h-6}" width="20" height="6" fill="#d9c9a2"/>`;}
   Ro+=`<rect x="105" y="${B-132}" width="116" height="8" fill="#d9c9a2"/>`+reihe({pal:["#e9b44c","#d9824b","#e6a59b","#cf5a43","#f0c9a0"],pitch:.5},()=>R(50,85))+pinie(330,B,150)+pinie(1390,B,155)+pinie(1500,B,120);
   SZ.rom=svg(Ro);
- 
+
   /* Conversano: weiße Altstadt, Dom, Kastell, Olivenbäume, Meer */
   sd=81;
   let Cv=`<rect y="168" width="${W}" height="160" fill="#2b86b3"/><rect y="168" width="${W}" height="4" fill="#bfe3ef" opacity=".7"/>`+wellen(180,260,"#bfe3ef");
@@ -309,7 +309,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Cv+=reihe({pal:["#fbf8ef","#f2ecdc","#f6f0e0","#ece3cf"],sh:["#3f78b5","#2f6e9a","#4f8a6a"],roof:"#c9794f",pitch:.2,arch:.8},c=>R(70,110)+Math.max(0,60-Math.abs(c-800)/10));
   for(const x of [120,270,1330,1470,1570])Cv+=olive(x,B,R(1.4,2));
   SZ.conversano=svg(Cv);
- 
+
   /* Rimini: Strand, Sonnenschirme, Ponte di Tiberio */
   sd=93;
   let Rm=`<rect y="190" width="${W}" height="130" fill="#2f7fb0"/><rect y="190" width="${W}" height="30" fill="#4aa0cc" opacity=".6"/>`+wellen(196,262,"#bfe3ef");
@@ -320,7 +320,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let i=0;i<4;i++){const x=40+i*34;Rm+=`<rect x="${x}" y="238" width="28" height="30" fill="${i%2?"#fbf8ef":"#c4402f"}"/><path d="M${x-3} 238L${x+14} 226L${x+31} 238Z" fill="${i%2?"#c4402f":"#fbf8ef"}"/>`;}
   for(let i=0;i<9;i++){const x=Math.round(230+i*125+R(-20,20)),y=Math.round(R(268,296));Rm+=`<rect x="${x-1.5}" y="${y-34}" width="3" height="34" fill="#6b4a2a"/><path d="M${x-26} ${y-34}Q${x} ${y-64} ${x+26} ${y-34}Z" fill="${pick(["#c4402f","#f0c94a","#3f78b5","#4d9a6a","#e87aa0"])}"/><path d="M${x-8} ${y-34}Q${x-4} ${y-57} ${x} ${y-59}Q${x+4} ${y-57} ${x+8} ${y-34}Z" fill="#fff" opacity=".85"/><rect x="${x+14}" y="${y-4}" width="26" height="5" fill="#fff"/>`;}
   SZ.rimini=svg(Rm,0);
- 
+
   /* Zürich: See, Alpen, Grossmünster und Fraumünster */
   sd=105;
   let Zu="";
@@ -330,7 +330,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Zu+=`<rect y="236" width="${W}" height="84" fill="#3d7fa6"/>`+wellen(242,314,"#a9d0e4");
   for(let i=0;i<6;i++){const x=Math.round(120+i*260+R(-40,40)),y=Math.round(R(262,290));Zu+=`<path d="M${x} ${y} V${y-26} L${x+16} ${y}Z" fill="#fff"/><path d="M${x-8} ${y+2}h28l-4 5h-20Z" fill="#8a5a3c"/>`;}
   SZ.zuerich=svg(Zu,0);
- 
+
   /* Himmel je Ort: Farben oben/Mitte/unten, Sonne, Position */
   const HI={start:["#0e2a3a","#173f55","#2b6b82","rgba(240,201,74,.3)","86%"],trient:["#1d4a6b","#3d7499","#9fc8dc","rgba(255,245,200,.35)","80%"],florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],castelmuzio:["#27415c","#77604f","#e0b266","rgba(255,210,110,.45)","78%"],siena:["#302a48","#8a4a45","#e5a35c","rgba(255,160,90,.4)","82%"],rom:["#1c4a78","#3f7ab0","#efc98a","rgba(255,235,170,.4)","85%"],conversano:["#17507e","#2d83b4","#bfe3ef","rgba(255,240,190,.45)","15%"],rimini:["#1d3c66","#b05a78","#f4b872","rgba(255,190,120,.5)","50%"],zuerich:["#1b3550","#4a6c91","#c3d2e0","rgba(255,240,220,.3)","80%"]};
   window.zeichneSzene=()=>{
@@ -343,4 +343,3 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
 </script>
 </body>
 </html>
- 
