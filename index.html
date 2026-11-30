@@ -94,7 +94,7 @@ footer span{display:inline-block;background:rgba(10,30,42,.88);padding:.35rem 1.
 <header>
   <div class="flagge"><i></i><i></i><i></i></div>
   <h1><a href="#" data-home>Italia <em>2026</em></a></h1>
-  <p class="intro">13 Tage, 8 Stationen, von Trient bis Zürich. Such dir einen Ort aus und blätter durch die Fotos.</p>
+  <p class="intro">13 Tage, 9 Stationen, von Trient bis Zürich. Such dir einen Ort aus und blätter durch die Fotos.</p>
 </header>
 <main id="app"></main>
 <footer><span>Gemacht mit Liebe zum Aperitivo.</span></footer>
@@ -117,10 +117,12 @@ footer span{display:inline-block;background:rgba(10,30,42,.88);padding:.35rem 1.
 const ORTE = [
   {id:"trient", name:"Trient", datum:"29.–30. Juni", text:"Erste Station in den Bergen: eine Wanderung hoch über der Stadt.",
    fotos:["Auf dem Weg zum Monte Cornetto","Cima Verde","Gipfelpause","Abendessen in der Stadt"]},
-  {id:"florenz", name:"Florenz", datum:"1. Juli", text:"Ein Tag zwischen Dom, Ponte Vecchio und dem besten Eis der Stadt.",
-   fotos:["Piazza della Signoria","Ponte Vecchio","Der Dom","Boboli-Garten","Piazzale Michelangelo"]},
   {id:"castelmuzio", name:"Castelmuzio", datum:"1.–4. Juli", text:"Toskanische Hügel, ein Ausritt bei Montalcino und Abendessen in Pienza.",
    fotos:["Unsere Unterkunft","Ausritt bei Montalcino","Pienza am Abend"]},
+  {id:"florenz", name:"Florenz", datum:"1. Juli", text:"Ein Tag zwischen Dom, Ponte Vecchio und dem besten Eis der Stadt.",
+   fotos:["Piazza della Signoria","Ponte Vecchio","Der Dom","Boboli-Garten","Piazzale Michelangelo"]},
+  {id:"pienza", name:"Pienza", datum:"Zwischenstopp", text:"Renaissance-Gassen, weite Blicke ins Val d'Orcia und Pecorino.",
+   fotos:["Piazza Pio II","Blick ins Val d'Orcia","Altstadtgasse"]},
   {id:"siena", name:"Siena", datum:"3. Juli", text:"Piazza del Campo, enge Gassen und ein Kochkurs mit Pasta und Tiramisu.",
    fotos:["Piazza del Campo","Gassen von Siena","Kochkurs"]},
   {id:"rom", name:"Rom", datum:"4. Juli", text:"Ein Vormittag zwischen Colosseum, Forum Romanum und Trevi-Brunnen.",
@@ -284,19 +286,6 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let x=6;x<W;x+=16)T+=tanne(x,B+4,R(30,52),"#2d6a4a");
   SZ.trient=svg(T,0);
 
-  /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio & Arno */
-  sd=33;
-  let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
-  Fz+=fe(949,140,18,26,"#b9ad92")+fe(949,190,18,26,"#b9ad92")+`<g fill="#b5834f"><rect x="1150" y="215" width="150" height="${B-215}"/><rect x="1196" y="118" width="40" height="100"/><rect x="1188" y="104" width="56" height="18"/></g>`;
-  for(let i=0;i<7;i++)Fz+=`<rect x="${1188+i*8.5}" y="96" width="5" height="9" fill="#b5834f"/>`;
-  for(let i=0;i<8;i++)Fz+=`<rect x="${1150+i*19}" y="208" width="11" height="8" fill="#b5834f"/>`;
-  Fz+=reihe({base:284,pal:["#d9824b","#e9b44c","#e6a59b","#f0c9a0","#cf5a43"],sh:["#4d7a52","#5b7f4a"]},()=>R(46,92));
-  Fz+=`<rect y="284" width="${W}" height="36" fill="#35627f"/>`+wellen(288,316,"#f6c28b");
-  Fz+=`<rect x="120" y="236" width="340" height="44" fill="#d6a86a"/><rect x="112" y="230" width="356" height="8" fill="#a8452e"/><rect x="120" y="276" width="340" height="26" fill="#8b6b4b"/>`;
-  for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
-  for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
-  SZ.florenz=svg(Fz,0);
-
   /* Castelmuzio: toskanische Hügel mit Zypressen und Weinreben */
   sd=45;
   const fy=x=>wy(190,16,.004,1,x),my=x=>wy(225,14,.005,2,x),vy=x=>wy(268,10,.006,.5,x);
@@ -310,6 +299,30 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   C+=`</g>`;
   for(const x of [150,430,1000,1330,1500])C+=zyp(x,vy(x)+6,R(60,80));
   SZ.castelmuzio=svg(C+pinie(1180,vy(1180)+8,70),0);
+
+  /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio & Arno */
+  sd=33;
+  let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
+  Fz+=fe(949,140,18,26,"#b9ad92")+fe(949,190,18,26,"#b9ad92")+`<g fill="#b5834f"><rect x="1150" y="215" width="150" height="${B-215}"/><rect x="1196" y="118" width="40" height="100"/><rect x="1188" y="104" width="56" height="18"/></g>`;
+  for(let i=0;i<7;i++)Fz+=`<rect x="${1188+i*8.5}" y="96" width="5" height="9" fill="#b5834f"/>`;
+  for(let i=0;i<8;i++)Fz+=`<rect x="${1150+i*19}" y="208" width="11" height="8" fill="#b5834f"/>`;
+  Fz+=reihe({base:284,pal:["#d9824b","#e9b44c","#e6a59b","#f0c9a0","#cf5a43"],sh:["#4d7a52","#5b7f4a"]},()=>R(46,92));
+  Fz+=`<rect y="284" width="${W}" height="36" fill="#35627f"/>`+wellen(288,316,"#f6c28b");
+  Fz+=`<rect x="120" y="236" width="340" height="44" fill="#d6a86a"/><rect x="112" y="230" width="356" height="8" fill="#a8452e"/><rect x="120" y="276" width="340" height="26" fill="#8b6b4b"/>`;
+  for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
+  for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
+  SZ.florenz=svg(Fz,0);
+
+  /* Pienza: Val d'Orcia, Zypressenallee und Renaissance-Fassaden */
+  sd=51;
+  const py=x=>wy(215,15,.0045,1.4,x), py2=x=>wy(255,11,.0055,.8,x);
+  let Pz=wave(215,15,.0045,1.4,"#d2c07a")+wave(255,11,.0055,.8,"#98a656");
+  Pz+=`<rect x="730" y="176" width="170" height="${B-176}" fill="#edd9b2"/><path d="M724 176H906L815 148Z" fill="#b5523b"/><rect x="900" y="152" width="24" height="${B-152}" fill="#e3cfa6"/><path d="M897 152H927L912 130Z" fill="#b5523b"/>`;
+  for(let i=0;i<4;i++)Pz+=fe(752+i*38,196,14,24,"#6b4328")+fe(752+i*38,236,14,22,"#6b4328");
+  for(let i=0;i<7;i++){const zx=220+i*58,zy=py2(zx)+4;Pz+=zyp(zx,zy,52+i*2);}
+  for(let i=0;i<6;i++){const zx=1020+i*62,zy=py2(zx)+4;Pz+=zyp(zx,zy,54+i*2);}
+  Pz+=reihe({base:B,pal:["#eedbb6","#e3be8f","#d99b72","#f4e8cd"],sh:["#4d7a52","#5b7f4a"],roof:"#a8452e",arch:.6},c=>(c>710&&c<940)?R(40,68):R(72,115));
+  SZ.pienza=svg(Pz);
 
   /* Siena: Torre del Mangia, Dom, Backsteingassen */
   sd=57;
@@ -364,8 +377,9 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   const HI={
     start:["#0e2a3a","#173f55","#2b6b82","rgba(240,201,74,.3)","86%"],
     trient:["#1d4a6b","#3d7499","#9fc8dc","rgba(255,245,200,.35)","80%"],
-    florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],
     castelmuzio:["#27415c","#77604f","#e0b266","rgba(255,210,110,.45)","78%"],
+    florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],
+    pienza:["#233e5c","#7a614b","#e3b468","rgba(255,215,120,.45)","74%"],
     siena:["#302a48","#8a4a45","#e5a35c","rgba(255,160,90,.4)","82%"],
     rom:["#1c4a78","#3f7ab0","#efc98a","rgba(255,235,170,.4)","85%"],
     conversano:["#17507e","#2d83b4","#bfe3ef","rgba(255,240,190,.45)","15%"],
