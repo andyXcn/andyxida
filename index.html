@@ -224,10 +224,10 @@ async function sha256(text){
   <div class="flagge"><i></i><i></i><i></i></div>
   <p class="gruss">Frohe Weihnachten</p>
   <h1><a href="./" data-home>Italia <em>2026</em></a></h1>
-  <p class="intro">Unser erster gemeinsamer Urlaub <i>(29.06 – 11.07)</i>. Einmal komplett durch Italien; das kannst du nun nochmal erleben beim Durchstöbern dieser Seite. Viel Spaß!</p>
+  <p class="intro">Unser erster gemeinsamer Urlaub <i>(29.06 – 11.07)</i>. Einmal komplett durch Italien; das kannst du nun nochmal erleben beim Durchstöbern dieser Seite. Klick einfach ein Foto an und blätter durch. Viel Spaß!</p>
 </header>
 <main id="app"></main>
-<footer><span>Der aller beste Urlaub und die schönsten Erinnerungen! <b>Ich liebe dich meine Ida!</b> </span></footer>
+<footer><span>Der aller beste Urlaub und die schönsten Erinnerungen! <b>Ich liebe dich meine Ida!</b></span></footer>
  
 <dialog id="viewer" aria-label="Foto ansehen">
   <div class="buehne">
@@ -272,40 +272,62 @@ const ORTE = [
 const TYPEN=["stamp","polaroid","passe","gold","holz","washi","paket","tanne","frost","lebkuchen"];
 const FARBEN=[["#e9b44c","#c4402f"],["#4d7a52","#173f55"],["#7fb0c4","#f0c94a"],["#c4402f","#f6e3b4"]];
 const pad=n=>String(n).padStart(2,"0");
+const EXT=[".jpg",".JPG",".jpeg",".JPEG",".png",".PNG",".webp",".jpg.JPG",".jpg.jpg",".JPG.JPG"];
 ORTE.forEach(o=>{
-  o.fotos=(o.fotos||[]).map((f,i)=>typeof f==="string"?{src:`fotos/${o.id}/${pad(i+1)}.jpg`,titel:f}:f);
-  o.cover=o.cover||(o.fotos[0]&&o.fotos[0].src)||"";
+  o.fotos=(o.fotos||[]).map((f,i)=>{
+    if(typeof f==="string"){const b=`fotos/${o.id}/${pad(i+1)}`;return{titel:f,src:b+".jpg",c:EXT.map(e=>b+e)};}
+    return{...f,c:[f.src]};
+  });
+  const f0=o.fotos[0];
+  o.cover=o.cover||(f0&&f0.src)||"";
+  o.coverC=f0&&o.cover===f0.src?f0.c:[o.cover];
 });
 function platzhalter(i,label){
   const [a,b]=FARBEN[i%FARBEN.length],h=[300,360,420][i%3];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#g)"/><text x="200" y="${h/2+12}" font-family="Georgia,serif" font-size="34" fill="#fff" text-anchor="middle" opacity=".85">${label}</text></svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#g)"/><text x="200" y="${h/2+12}" font-family="Georgia,serif" font-size="${label.length>14?21:34}" fill="#fff" text-anchor="middle" opacity=".85">${label}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function bildFehler(im){
+  const c=im.dataset.c.split("|"),k=(+im.dataset.k||0)+1;
+  if(k<c.length){im.dataset.k=k;im.src=c[k];}else{im.onerror=null;im.src=im.dataset.ph;}
+}
 function rahmen(f,i,o={}){
   const t=f.rahmen||TYPEN[(i*7)%TYPEN.length],klein=f.ort||"";
   const cap=t==="stamp"?`<span class="cap"><span>${esc(f.titel)}</span><small>${esc(klein)}</small></span>`
     :`<span class="cap">${esc(f.titel)}${(t==="passe"||t==="gold")&&klein?" · "+esc(klein):""}</span>`;
-  const label=esc(o.label||"Foto "+(i+1));
+  const label=esc(o.label||f.src||"Foto "+(i+1));
   const deko=t==="stamp"?"":['<i class="kugel" style="--kc:#c4402f"></i>',"",'<i class="stern"></i>','<i class="kugel" style="--kc:#2f7a9a;left:auto;right:12%"></i>'][i%4];
-  return `<span class="rahmen ${t}">${deko}<img src="${esc(f.src||platzhalter(i,label))}" alt="${esc(f.titel)}, ${esc(klein)}" ${o.gross?"":'loading="lazy"'} onerror="this.onerror=null;this.src='${platzhalter(i,label)}'">${cap}</span>`;
+  return `<span class="rahmen ${t}">${deko}<img src="${esc(f.src||platzhalter(i,label))}" alt="${esc(f.titel)}, ${esc(klein)}" ${o.gross?"":'loading="lazy"'} data-c="${esc((f.c||[f.src]).join("|"))}" data-ph="${platzhalter(i,label)}" onerror="bildFehler(this)">${cap}</span>`;
 }
 const app=document.getElementById("app");
 let aktuell=null,szene="start";
 function uebersicht(){
   document.title="Italia 2026 – Fotoalbum";
   app.innerHTML=`<div class="orte">${ORTE.map((o,i)=>`<a class="karte" href="#${o.id}" aria-label="${esc(o.name)}, ${o.fotos.length} Fotos">${
-    rahmen({src:o.cover,titel:o.name,ort:o.datum,rahmen:TYPEN[(i*7)%TYPEN.length]},i,{label:esc(o.name)})}</a>`).join("")}</div>`;
+    rahmen({src:o.cover,c:o.coverC,titel:o.name,ort:o.datum,rahmen:TYPEN[(i*7)%TYPEN.length]},i,{label:esc(o.name)})}</a>`).join("")}</div>`;
 }
+const finde=f=>new Promise(ok=>{const c=f.c.slice();let k=0;const t=()=>{if(k>=c.length)return ok(false);const im=new Image();im.onload=()=>{f.src=c[k];f.c=[c[k]];ok(true);};im.onerror=()=>{k++;t();};im.src=c[k];};t();});
+const galerieHtml=L=>L.map((f,i)=>`<button class="item" data-i="${i}" aria-label="${esc(f.titel)} öffnen">${rahmen(f,i)}</button>`).join("");
 function ortAnsicht(o){
   document.title=o.name+" – Italia 2026";
   aktuell=o;
   app.innerHTML=`<a class="zurueck" href="./" data-home>‹ Alle Orte</a><h2>${esc(o.name)}</h2><p class="ortinfo">${esc(o.datum)}. ${esc(o.text)}</p>
-  <div class="galerie">${o.fotos.map((f,i)=>`<button class="item" data-i="${i}" aria-label="${esc(f.titel)} öffnen">${rahmen(f,i)}</button>`).join("")}</div>`;
+  <div class="galerie" id="galerie">${galerieHtml(o.fotos)}</div>`;
+  Promise.all(o.fotos.map(finde)).then(res=>{
+    const da=o.fotos.filter((f,i)=>res[i]);
+    if(aktuell!==o||!da.length||da.length===o.fotos.length)return;
+    aktuell={...o,fotos:da};
+    document.getElementById("galerie").innerHTML=galerieHtml(da);
+  });
 }
+let letzteRoute=null;
 function route(){
   if(document.body.classList.contains("gesperrt"))return;
-  const o=ORTE.find(x=>x.id===location.hash.slice(1));
+  const id=location.hash.slice(1);
+  if(id===letzteRoute)return;
+  letzteRoute=id;
+  const o=ORTE.find(x=>x.id===id);
   o?ortAnsicht(o):uebersicht();
   szene=o?o.id:"start"; if(window.zeichneSzene)zeichneSzene();
   window.scrollTo({top:0,behavior:"instant"});
@@ -558,4 +580,3 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
 </script>
 </body>
 </html>
- 
