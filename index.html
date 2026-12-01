@@ -145,11 +145,11 @@ body.gesperrt{overflow:hidden}
 </div>
 <script>
 /* ===== PASSWORT =====
-   Hier steht nicht das Passwort selbst, sondern sein SHA-256-Hash (Standard-Passwort: christkind).
+   Hier steht nicht das Passwort selbst, sondern sein SHA-256-Hash.
    Eigenes Passwort: Hash in der Browser-Konsole (F12) erzeugen und unten eintragen:
    crypto.subtle.digest("SHA-256",new TextEncoder().encode("meinpasswort")).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")))
    Zum Abschalten der Abfrage: PASSWORT_HASH = "" */
-const PASSWORT_HASH="0ba1be70d755f530f03c62a13484105cc2592ff872a0a2d106579a524be72842";
+const PASSWORT_HASH="e723075fba20a3d69835019dec7fb09371bb9a4b75acfeb649b7a8392b0fbe09";
 function sha256js(str){ // Ersatz, falls der Browser crypto.subtle nicht anbietet (z. B. über http)
   const by=[...new TextEncoder().encode(str)], bl=by.length*8;
   by.push(0x80); while(by.length%64!==56)by.push(0);
@@ -224,11 +224,11 @@ async function sha256(text){
   <div class="flagge"><i></i><i></i><i></i></div>
   <p class="gruss">Frohe Weihnachten</p>
   <h1><a href="./" data-home>Italia <em>2026</em></a></h1>
-  <p class="intro">13 Tage, 11 Stationen, von Trient bis Zürich. Such dir einen Ort aus und blätter durch die Fotos.</p>
+  <p class="intro">Unser erster gemeinsamer Urlaub <i>(29.06 – 11.07)</i>! Einmal komplett durch Italien; das kannst du nun nochmal erleben beim durchstöbern dieser Seite. Viel Spaß!</p>
 </header>
 <main id="app"></main>
-<footer><span>Buon Natale! Gemacht mit Liebe zum Aperitivo.</span></footer>
-
+<footer><span>Der aller beste Urlaub und die schönsten Erinnerungen! <b>Ich liebe dich meine Ida!</b> </span></footer>
+ 
 <dialog id="viewer" aria-label="Foto ansehen">
   <div class="buehne">
     <button class="nav" id="zurueck" aria-label="Voriges Foto">‹</button>
@@ -237,7 +237,7 @@ async function sha256(text){
   </div>
   <div class="leiste"><span id="zaehler"></span><button class="zu" id="schliessen" aria-label="Schließen">×</button></div>
 </dialog>
-
+ 
 <script>
 /* ===== HIER DEINE ORTE UND FOTOS EINTRAGEN =====
    Pro Ort: id (wird zum Ordnernamen), name, datum, text, fotos, optional cover.
@@ -246,27 +246,27 @@ async function sha256(text){
    cover: Bild für die Übersicht (Standard: das erste Foto). rahmen: "stamp" | "polaroid" | "passe" */
 const ORTE = [
   {id:"trient", name:"Trient", datum:"29.–30. Juni", text:"Erste Station in den Bergen: eine Wanderung hoch über der Stadt.",
-   fotos:["Auf dem Weg zum Monte Cornetto","Cima Verde","Gipfelpause","Abendessen in der Stadt"]},
+   fotos:["Ankunft in Trient","Altstadt von Trient","Piazza Duomo","Frühstück","Start der Wanderung","Aufstieg im Wald","Almwiese","Cima Verde","Dos d’Abramo","Monte Cornetto","Gipfelpause","Blick ins Tal","Abstieg","Müde und glücklich","Abendessen in der Stadt"]},
   {id:"castelmuzio", name:"Castelmuzio", datum:"1.–4. Juli", text:"Toskanische Hügel, ein Ausritt bei Montalcino und Abendessen in Pienza.",
-   fotos:["Unsere Unterkunft","Ausritt bei Montalcino","Pienza am Abend"]},
+   fotos:["Ankunft in Castelmuzio","Unsere Unterkunft","Apricot Room","Gassen im Dorf","Blick über die Hügel","Frühstück","Beim Reitstall","Aufsitzen","Ausritt bei Montalcino","Zypressen am Weg","Weingärten","Pause mit Aussicht","Sonnenuntergang","Abend im Dorf","Letzter Morgen"]},
   {id:"florenz", name:"Florenz", datum:"1. Juli", text:"Ein Tag zwischen Dom, Ponte Vecchio und dem besten Eis der Stadt.",
-   fotos:["Piazza della Signoria","Ponte Vecchio","Der Dom","Boboli-Garten","Piazzale Michelangelo"]},
+   fotos:["Ankunft in Florenz","Eis bei De’ Medici","Fotoautomat","Piazza della Signoria","Palazzo Vecchio","Sandwich-Pause","Ponte Vecchio","Baptisterium","Der Dom","Blick in die Kuppel","Boboli-Garten","Aussicht vom Garten","Piazzale Michelangelo","Florenz von oben","Rückweg im Abendlicht"]},
   {id:"pienza", name:"Pienza", datum:"2. Juli", text:"Die Renaissance-Stadt auf dem Hügel mit Blick ins Val d’Orcia, dazu ein Abendessen im Café La Bandita.",
-   fotos:["Piazza Pio II","Blick ins Val d’Orcia","Gasse in Pienza","Abendessen"]},
+   fotos:["Ankunft in Pienza","Piazza Pio II","Der Dom","Palazzo Piccolomini","Gasse in Pienza","Blick ins Val d’Orcia","Zypressen im Abendlicht","Stadtmauer","Pecorino-Laden","Kleine Details","Aperitivo","Café La Bandita","Abendessen","Lichter am Abend","Heimweg"]},
   {id:"siena", name:"Siena", datum:"3. Juli", text:"Piazza del Campo, enge Gassen und ein Kochkurs mit Pasta und Tiramisu.",
-   fotos:["Piazza del Campo","Gassen von Siena","Kochkurs"]},
+   fotos:["Ankunft in Siena","Gassen von Siena","Piazza del Campo","Torre del Mangia","Blick vom Turm","Santa Maria della Scala","Der Dom","Streifen im Marmor","Mittagessen am Campo","Porträt zeichnen lassen","Souvenirs","Kochkurs in der Trattoria","Pasta selbst gemacht","Tiramisu","Prosecco zum Abschied"]},
   {id:"rom", name:"Rom", datum:"4. Juli", text:"Ein Vormittag zwischen Colosseum, Forum Romanum und Trevi-Brunnen.",
-   fotos:["Colosseum","Forum Romanum","Palatin","Trevi-Brunnen","Pantheon"]},
+   fotos:["Metro zum Colosseum","Colosseum von außen","Colosseum im Morgenlicht","Forum Romanum","Säulen und Ruinen","Palatin","Aussicht vom Palatin","Mittagessen","Trevi-Brunnen","Münze geworfen","Pantheon","Im Pantheon","Gassen der Altstadt","Eis in Rom","Rückweg zur Metro"]},
   {id:"conversano", name:"Conversano", datum:"4.–8. Juli", text:"Apulien: weiße Gassen, Meer und Tage ohne Plan.",
-   fotos:["Altstadt","Am Meer","Abendstimmung"]},
+   fotos:["Ankunft in Conversano","Unsere Unterkunft","Altstadt","Kastell","Dom von Conversano","Weiße Gassen","Olivenhaine","Frühstück","Mittagessen","Aperitivo","Abendessen","Blick über die Dächer","Sonnenuntergang","Gemeinsame Zeit","Abschied von Conversano"]},
   {id:"polignano", name:"Polignano a Mare", datum:"5.–7. Juli", text:"Weiße Häuser auf den Klippen über dem türkisblauen Meer.",
-   fotos:["Klippen und Meer","Altstadtgassen","Bucht Lama Monachile"]},
+   fotos:["Anfahrt nach Polignano","Klippen und Meer","Lama Monachile","Brücke über die Bucht","Altstadtgassen","Terrasse am Meer","Blick auf die Häuser","Bucht von oben","Türkisblaues Wasser","Eis am Meer","Mittagessen","Felsen und Wellen","Aperitivo","Sonnenuntergang","Letzter Blick"]},
   {id:"monopoli", name:"Monopoli", datum:"5.–7. Juli", text:"Der alte Hafen mit bunten Fischerbooten und die weiße Altstadt am Meer.",
-   fotos:["Alter Hafen","Fischerboote","Altstadt"]},
+   fotos:["Ankunft in Monopoli","Alter Hafen","Fischerboote","Hafenpromenade","Kastell Karl V.","Weiße Altstadt","Gassen","Dom von Monopoli","Strand","Mittagessen","Frischer Fisch","Aperitivo","Abendstimmung","Lichter im Hafen","Spaziergang am Meer"]},
   {id:"rimini", name:"Rimini", datum:"8.–10. Juli", text:"Strand, Piadina und die bunten Gassen von Borgo San Giuliano.",
-   fotos:["Ponte di Tiberio","Borgo San Giuliano","Am Strand","Sonnenuntergang an der Promenade"]},
+   fotos:["Ankunft in Rimini","Zimmer im La Puraza","Einkaufen","Auf zum Strand","Spiaggia libera","Sonnenuntergang am Meer","Frühstück","Ponte di Tiberio","Borgo San Giuliano","Bunte Wandmalereien","Piadina zum Mittag","Am Strand","Strandpromenade","Abendessen","Letzter Blick aufs Meer"]},
   {id:"zuerich", name:"Zürich", datum:"10.–11. Juli", text:"Letzter Stopp: Polyterrasse, Altstadt und der See.",
-   fotos:["Polyterrasse","Niederdorf","Zürichsee"]}
+   fotos:["Ankunft in Zürich","Hotel in Seebach","ETH Hauptgebäude","Polyterrasse","Aussicht über Zürich","Altstadt","Niederdorf","Gassen und Brunnen","Bellevueplatz","Seepromenade","Zürichsee","Bootsfahrt","Segelboote","Mittagessen","Heimfahrt nach Marburg"]}
 ];
 /* ===== AB HIER MUSS NICHTS GEÄNDERT WERDEN ===== */
 const TYPEN=["stamp","polaroid","passe","gold","holz","washi","paket","tanne","frost","lebkuchen"];
@@ -318,10 +318,10 @@ document.addEventListener("click",e=>{
   history.pushState(null,"",location.pathname+location.search);
   route();
 });
-
+ 
 window.starteAlbum=route;
 if(!document.body.classList.contains("gesperrt"))route();
-
+ 
 const dlg=document.getElementById("viewer"),bild=document.getElementById("bild"),zaehler=document.getElementById("zaehler");
 let cur=0;
 function zeige(i){
@@ -397,9 +397,9 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   const olive=(x,y,s)=>`<rect x="${x-3*s}" y="${y-14*s}" width="${6*s}" height="${14*s}" fill="#6b5a48"/><ellipse cx="${x}" cy="${y-20*s}" rx="${18*s}" ry="${11*s}" fill="#7f9272"/><ellipse cx="${x-8*s}" cy="${y-15*s}" rx="${10*s}" ry="${7*s}" fill="#93a584"/>`;
   const berg=(x,w,h,c,cap)=>{const j=()=>R(-.1,.1)*w;let o=`<polygon points="${x-w},${B} ${x-w*.55+j()},${B-h*.5} ${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.6+j()},${B-h*.45} ${x+w},${B}" fill="${c}"/>`;if(cap)o+=`<polygon points="${x-w*.2},${B-h*.8} ${x},${B-h} ${x+w*.25},${B-h*.78} ${x+w*.14},${B-h*.7} ${x+w*.04},${B-h*.76} ${x-w*.07},${B-h*.67}" fill="#f4f8fb"/>`;return o;};
   const wellen=(y0,y1,c)=>{let o="";for(let i=0;i<26;i++)o+=`<path d="M${Math.round(R(0,W))} ${Math.round(R(y0,y1))}h${Math.round(R(24,60))}" stroke="${c}" stroke-width="2" opacity=".5"/>`;return o;};
-
+ 
   SZ.start=svg(`<g opacity=".82">${L}</g>${F}${S}`);
-
+ 
   /* Trient: Berge und Wald */
   sd=21; let T="";
   for(let x=60;x<W+120;x+=R(190,250))T+=berg(x,R(170,230),R(200,260),"#8fb0c9",1);
@@ -408,7 +408,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let x=0;x<W;x+=12)T+=tanne(x,B-R(0,34),R(36,62),"#1f4d3a");
   for(let x=6;x<W;x+=16)T+=tanne(x,B+4,R(30,52),"#2d6a4a");
   SZ.trient=svg(T,0);
-
+ 
   /* Florenz: Dom, Palazzo Vecchio, Ponte Vecchio */
   sd=33;
   let Fz=`<path d="M0 ${B}V215Q250 140 520 205T1000 195T1600 170V${B}Z" fill="#6a5476" opacity=".6"/><g fill="#efe0c0"><rect x="640" y="215" width="280" height="${B-215}"/><rect x="700" y="205" width="160" height="22"/><rect x="940" y="112" width="36" height="${B-112}"/><rect x="935" y="104" width="46" height="11" fill="#d9c9a2"/></g><path d="M700 210Q700 112 780 112Q860 112 860 210Z" fill="#cf6a4a"/><path d="M780 112V212M738 124Q724 190 728 212M822 124Q836 190 832 212" stroke="#e8a78c" stroke-width="3" fill="none"/><rect x="772" y="78" width="16" height="36" fill="#f2e2c4"/><path d="M772 78l8-24 8 24Z" fill="#f2e2c4"/>`;
@@ -421,7 +421,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let i=0;i<15;i++)Fz+=fe(130+i*22,246,10,14,"#6b4328");
   for(let i=0;i<3;i++)Fz+=`<path d="M${150+i*100} 302V292a35 35 0 0 1 70 0V302Z" fill="#35627f"/>`;
   SZ.florenz=svg(Fz,0);
-
+ 
   /* Castelmuzio: toskanische Hügel mit Zypressen und Weinreben */
   sd=45;
   const fy=x=>wy(190,16,.004,1,x),my=x=>wy(225,14,.005,2,x),vy=x=>wy(268,10,.006,.5,x);
@@ -435,7 +435,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   C+=`</g>`;
   for(const x of [150,430,1000,1330,1500])C+=zyp(x,vy(x)+6,R(60,80));
   SZ.castelmuzio=svg(C+pinie(1180,vy(1180)+8,70),0);
-
+ 
   /* Siena: Torre del Mangia, Dom, Backsteingassen */
   sd=57;
   let Sn=`<rect x="560" y="196" width="340" height="${B-196}" fill="#b5523b"/>`;
@@ -447,14 +447,14 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let y=236;y<B;y+=16)Sn+=`<rect x="1170" y="${y}" width="160" height="7" fill="#2f2f33" opacity=".75"/>`;
   Sn+=reihe({pal:["#b5523b","#c9794f","#d9a066","#a5502f","#c98d5a"],sh:["#3d5a3a","#5a3a2a"],roof:"#8f3d2b",arch:.7},c=>(c>520&&c<940)||(c>1060&&c<1340)?R(46,84):R(110,175));
   SZ.siena=svg(Sn);
-
+ 
   /* Rom: Kolosseum, Forum, Pinien, Petersdom */
   sd=69;
   let Ro=`<path d="M1160 ${B}V215Q1160 150 1220 150Q1280 150 1280 215V${B}Z" fill="#d9c9a2"/><rect x="1214" y="118" width="12" height="34" fill="#d9c9a2"/><rect x="1219" y="102" width="2" height="18" fill="#d9c9a2"/><g transform="translate(469 -96) scale(1.3)">${kol()}</g>`;
   for(let i=0;i<5;i++){const x=110+i*38,h=i<3?120:R(60,95);Ro+=`<rect x="${x}" y="${B-h}" width="14" height="${h}" fill="#e3cf9f"/><rect x="${x-3}" y="${B-h-6}" width="20" height="6" fill="#d9c9a2"/>`;}
   Ro+=`<rect x="105" y="${B-132}" width="116" height="8" fill="#d9c9a2"/>`+reihe({pal:["#e9b44c","#d9824b","#e6a59b","#cf5a43","#f0c9a0"],pitch:.5},()=>R(50,85))+pinie(330,B,150)+pinie(1390,B,155)+pinie(1500,B,120);
   SZ.rom=svg(Ro);
-
+ 
   /* Conversano: weiße Altstadt, Dom, Kastell, Olivenbäume, Meer */
   sd=81;
   let Cv=`<rect y="168" width="${W}" height="160" fill="#2b86b3"/><rect y="168" width="${W}" height="4" fill="#bfe3ef" opacity=".7"/>`+wellen(180,260,"#bfe3ef");
@@ -463,7 +463,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Cv+=reihe({pal:["#fbf8ef","#f2ecdc","#f6f0e0","#ece3cf"],sh:["#3f78b5","#2f6e9a","#4f8a6a"],roof:"#c9794f",pitch:.2,arch:.8},c=>R(70,110)+Math.max(0,60-Math.abs(c-800)/10));
   for(const x of [120,270,1330,1470,1570])Cv+=olive(x,B,R(1.4,2));
   SZ.conversano=svg(Cv);
-
+ 
   /* Rimini: Strand, Sonnenschirme, Ponte di Tiberio */
   sd=93;
   let Rm=`<rect y="190" width="${W}" height="130" fill="#2f7fb0"/><rect y="190" width="${W}" height="30" fill="#4aa0cc" opacity=".6"/>`+wellen(196,262,"#bfe3ef");
@@ -474,7 +474,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let i=0;i<4;i++){const x=40+i*34;Rm+=`<rect x="${x}" y="238" width="28" height="30" fill="${i%2?"#fbf8ef":"#c4402f"}"/><path d="M${x-3} 238L${x+14} 226L${x+31} 238Z" fill="${i%2?"#c4402f":"#fbf8ef"}"/>`;}
   for(let i=0;i<9;i++){const x=Math.round(230+i*125+R(-20,20)),y=Math.round(R(268,296));Rm+=`<rect x="${x-1.5}" y="${y-34}" width="3" height="34" fill="#6b4a2a"/><path d="M${x-26} ${y-34}Q${x} ${y-64} ${x+26} ${y-34}Z" fill="${pick(["#c4402f","#f0c94a","#3f78b5","#4d9a6a","#e87aa0"])}"/><path d="M${x-8} ${y-34}Q${x-4} ${y-57} ${x} ${y-59}Q${x+4} ${y-57} ${x+8} ${y-34}Z" fill="#fff" opacity=".85"/><rect x="${x+14}" y="${y-4}" width="26" height="5" fill="#fff"/>`;}
   SZ.rimini=svg(Rm,0);
-
+ 
   /* Zürich: See, Alpen, Grossmünster und Fraumünster */
   sd=105;
   let Zu="";
@@ -484,7 +484,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Zu+=`<rect y="236" width="${W}" height="84" fill="#3d7fa6"/>`+wellen(242,314,"#a9d0e4");
   for(let i=0;i<6;i++){const x=Math.round(120+i*260+R(-40,40)),y=Math.round(R(262,290));Zu+=`<path d="M${x} ${y} V${y-26} L${x+16} ${y}Z" fill="#fff"/><path d="M${x-8} ${y+2}h28l-4 5h-20Z" fill="#8a5a3c"/>`;}
   SZ.zuerich=svg(Zu,0);
-
+ 
   /* Pienza: Renaissance-Stadt im Val d'Orcia */
   sd=117;
   const py=x=>wy(262,12,.005,1.2,x);
@@ -496,7 +496,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   for(let x=1000;x<1450;x+=34)Pi+=zyp(x,py(x)+6,R(56,76));
   Pi+=`<rect x="1190" y="${py(1190)-26}" width="54" height="30" fill="#e6c9a0"/><path d="M1186 ${py(1190)-26}H1248L1217 ${py(1190)-46}Z" fill="#a8452e"/>`+zyp(1172,py(1172)+6,64)+zyp(1264,py(1264)+6,60)+zyp(160,py(160)+6,70)+zyp(260,py(260)+6,64);
   SZ.pienza=svg(Pi,0);
-
+ 
   /* Polignano a Mare: Klippen, Bucht und türkisfarbenes Meer */
   sd=129;
   const wh={pal:["#fbf8ef","#f2ecdc","#f6f0e0","#ece3cf"],sh:["#3f78b5","#2f6e9a","#4f8a6a"],roof:"#c9794f",pitch:.2,arch:.8};
@@ -505,7 +505,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Po+=reihe({...wh,base:192},()=>R(60,110),-10,500)+reihe({...wh,base:204},()=>R(60,110),930,1610);
   Po+=`<path d="M520 ${B}L580 278L820 282L880 ${B}Z" fill="#efe3c3"/><rect x="616" y="228" width="178" height="6" fill="#b9ad92"/><rect x="620" y="232" width="170" height="52" fill="#cfc3a0"/><path d="M655 284V262a30 30 0 0 1 60 0V284Z" fill="#1fa5c9"/>`;
   SZ.polignano=svg(Po);
-
+ 
   /* Monopoli: Hafen, Fischerboote, weiße Altstadt */
   sd=141;
   let Mo=`<rect y="250" width="${W}" height="80" fill="#2f86b3"/>`+wellen(256,316,"#bfe3ef");
@@ -514,7 +514,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   Mo+=reihe({...wh,base:252},c=>(c>580&&c<760)||(c>1130&&c<1330)?R(30,56):R(60,115))+`<rect y="250" width="${W}" height="8" fill="#cdbf9f"/>`;
   for(let i=0;i<6;i++){const x=Math.round(100+i*250+R(-30,30)),y=Math.round(R(272,298));Mo+=`<path d="M${x} ${y}h54l-8 12h-38Z" fill="${pick(["#c4402f","#3f78b5","#f0c94a","#4d9a6a"])}"/><rect x="${x+14}" y="${y-12}" width="16" height="12" fill="#fbf8ef"/><rect x="${x+40}" y="${y-30}" width="2" height="30" fill="#6b4a2a"/>`;}
   SZ.monopoli=svg(Mo,0);
-
+ 
   /* Himmel je Ort: Farben oben/Mitte/unten, Sonne, Position */
   const HI={pienza:["#2b4560","#8a7a5a","#e8c98a","rgba(255,215,120,.45)","30%"],polignano:["#15547d","#1f93bf","#bfe8ef","rgba(255,245,200,.45)","75%"],monopoli:["#1e4a72","#4a86a8","#f2c78e","rgba(255,200,130,.45)","25%"],start:["#0e2a3a","#173f55","#2b6b82","rgba(240,201,74,.3)","86%"],trient:["#1d4a6b","#3d7499","#9fc8dc","rgba(255,245,200,.35)","80%"],florenz:["#23304f","#6a4361","#d98a5c","rgba(255,170,90,.4)","20%"],castelmuzio:["#27415c","#77604f","#e0b266","rgba(255,210,110,.45)","78%"],siena:["#302a48","#8a4a45","#e5a35c","rgba(255,160,90,.4)","82%"],rom:["#1c4a78","#3f7ab0","#efc98a","rgba(255,235,170,.4)","85%"],conversano:["#17507e","#2d83b4","#bfe3ef","rgba(255,240,190,.45)","15%"],rimini:["#1d3c66","#b05a78","#f4b872","rgba(255,190,120,.5)","50%"],zuerich:["#1b3550","#4a6c91","#c3d2e0","rgba(255,240,220,.3)","80%"]};
   window.zeichneSzene=()=>{
@@ -525,7 +525,7 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
   };
   zeichneSzene();
 })();
-
+ 
 /* Weihnachtliche Deko: Lichterkette und Schneefall */
 (function(){
   const el=document.getElementById("lichter");
@@ -558,3 +558,4 @@ dlg.addEventListener("touchend",e=>{if(x0===null)return; const d=e.changedTouche
 </script>
 </body>
 </html>
+ 
